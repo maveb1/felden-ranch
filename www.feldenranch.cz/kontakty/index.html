@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="cs" class="loading-site no-js">
+
+<!-- Mirrored from https://www.feldenranch.cz/kontakty/ by HTTrack Website Copier/3.x [XR&CO], Wed, 23 Sep 2026 13:33:26 GMT -->
+<!-- Added by HTTrack --><meta http-equiv="content-type" content="text/html;charset=UTF-8" /><!-- /Added by HTTrack -->
+<head>
+	<meta charset="UTF-8" />
+	<link rel="profile" href="http://gmpg.org/xfn/11" />
+	<link rel="pingback" href="../xmlrpc.html" />
+
+	<!--noptimize--><script id='fp_data_js' type="text/javascript" data-no-optimize="1" nowprocket>
+			
+			var fp_premium = false,
+				FP = { 'fns' : {} },
+				fp = {"loaded":[],"loading":[],"blocked_scripts":[],"waitlist":[],"actions":[],"observers":[],"tools":["ga41"],"notice":{"enabled":true,"display_notice":true,"gtag_no_cookie_mode":true,"consent_access":false,"url_passthrough":false,"ask_for_consent_again":false,"save_in_cdb":false,"save_all_consents":false,"priv_policy_update":1670459328,"blur_page":false,"scroll_lock":false,"hidden":["decline_btn"],"shown":[],"preselected_switches":[],"optin_switches":false,"toggle_selector":".fupi_show_cookie_notice, .fp_show_cookie_notice","mode":"optin"},"vars":{"bot_list":"none","url":"https:\/\/www.feldenranch.cz\/wp-content\/plugins\/full-picture-analytics-cookie-notice\/","is_pro":false,"uploads_url":"https:\/\/www.feldenranch.cz\/wp-content\/uploads\/","is_customizer":false,"debug":false,"intersections":"-200px 0px -200px 0px","track_current_user":true,"dblclck_time":300,"track_scroll_min":200,"track_scroll_time":5,"formsubm_trackdelay":3,"link_click_delay":false,"reset_timer_on_anchor":false,"track404":false,"redirect404_url":false,"magic_keyword":"tracking","use_mutation_observer":false,"server_method":"rest"},"ga41":{"id":"G-17YR681J91","track_email_tel":"evt","track_elems_method":"evt","track_elems":[{"sel":".vice-info-rezervace","val":"tlacitko-vice-info-rezervace"},{"sel":".btn_telefon","val":"telefon-v-detailu-ubytovani"},{"sel":".btn_mail","val":"email-v-detailu-ubytovani"}],"server_side":false}},
+				fpdata = {"user":{"role":"Visitor","logged_in":false},"page_type":"Page","content_id":75,"page_title":"Kontakty","page_id":75,"published":"2022-08-05 07:49:48","author_name":"ace_admin"};fpdata.timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+fp.notice.vars = {};
+
+(function (FP) {
+
+	'use strict';
+
+	var d = document,
+		w = window;
+
+	FP.getUrlParamByName = name => {
+		// var match = RegExp('[?&]' + name + '=([^&]*)').exec(window.location.search);
+		// return match && decodeURIComponent(match[1].replace(/\+/g, ' '));
+		const queryString = window.location.search,
+			urlParams = new URLSearchParams(queryString);
+		return urlParams.get(name);
+	};
+
+	// BROKEN LINK TRACKING + REDIRECT TO A CUSTOM 404 PAGE
+	if( fp.vars.track404 && fpdata.page_type == "404" && ! FP.getUrlParamByName("broken_link_location") ){
+		const location = fp.vars.redirect404_url ? new URL( fp.vars.redirect404_url ) : window.location;
+		window.location = location + ( location.search ? "&" : "?" ) + "broken_link_location=" + ( document.referrer || "direct_traffic_or_unknown" ) + "&broken_link=" + window.location;
+	}
+
+	FP.setCookie = (name, value, days = 0, mins = 0, path = "/") => {
+		var expires = "";
+		if ( days > 0 || mins > 0 ) {
+			var date = new Date();
+			if (days > 0) {
+				date.setTime(date.getTime() + days * 24 * 60 * 60 * 1000);
+			} else {
+				date.setTime(date.getTime() + mins * 60 * 1000);
+			}
+			expires = "; expires=" + date.toGMTString();
+		};
+		d.cookie = name + "=" + value + expires + "; path=" + path + "; sameSite=strict";
+	};
+
+	FP.readCookie = name => {
+		var nameEQ = name + "=";
+		var ca = d.cookie.split(';');
+		for (var i = 0; i < ca.length; i++) {
+			var c = ca[i];
+			while (c.charAt(0) == ' ') {c = c.substring(1, c.length);}
+			if (c.indexOf(nameEQ) == 0) return c.substring(nameEQ.length, c.length);
+		};
+		return null;
+	};
+
+	FP.nl2Arr = nl => nl ? [].slice.call(nl) : false;
+
+	FP.findID = (e, c) => {
+        if ( c === null ) return null;
+        if ( !e ) return false;
+        c = c || document;
+        return c.getElementById(e);
+    };
+
+	FP.findAll = (e, c) => {
+		if ( c === null ) return [];
+		if ( ! e ) return false;
+		c = c || document;
+		return FP.nl2Arr(c.querySelectorAll(e));
+	};
+	
+	FP.loadScript = scr_id => {
+		
+		let temp_script = FP.findID( scr_id + '_temp' ),
+			new_script = document.createElement('script');
+
+		new_script.innerHTML = temp_script.innerHTML;
+		temp_script.parentNode.insertBefore(new_script, temp_script.nextSibling);
+		temp_script.remove();
+
+		fp.loaded.push( scr_id );
+	};
+
+	FP.getRandomStr = ()=>{
+		return ( Math.random() + 1 ).toString(36).substring(2);
+	};
+
+	FP.deleteCookie = name => { FP.setCookie(name, "", -1); };
+
+    FP.getInner = function (vals, splitter = ".") {
+        
+        let args = Array.isArray(vals) ? vals : vals.split(splitter).map( arg => arg.trim() ),
+            obj = window[args.shift()];
+
+        for (var i = 0; i < args.length; i++) {
+            var prop = args[i];
+            if (! obj || ! obj.hasOwnProperty(prop)) return false;
+            obj = obj[prop];
+        };
+
+        return obj;
+    };
+
+	FP.runFn = ( fn_name, args_arr ) => {
+			
+		let fn = FP.getInner( fn_name, "." );
+		
+		if ( fn ) {
+			args_arr ? fn( ...args_arr ) : fn();
+		} else {
+			fp.waitlist[fn_name] = typeof args_arr === 'undefined' ? [] : args_arr;
+		};
+	};
+
+	FP.enqueueFn = ( fn_name ) => {
+		let fn = FP.getInner( fn_name, "." );
+		if ( fp.waitlist[fn_name] ) fn( ...fp.waitlist[fn_name] );
+	}
+
+	FP.getScript = ( url, cb, attrs, type = 'script', fallback = false ) => {
+
+		attrs = attrs || false;
+		var s = "";
+
+		if ( type == "img" ) {
+			s = d.createElement('img');
+			s.src = url;
+		} else if ( type == "link" ) {
+			s = d.createElement('link');
+			s.href = url;
+		} else {
+			s = d.createElement('script')
+			s.src = url;
+			s.type = 'application/javascript';
+		}
+
+		s.onerror = ()=>{ 
+			if ( fallback ) FP.getScript( fallback, cb, attrs, type );
+		};
+
+		if (attrs) {
+			for (var key in attrs) {
+				if ( key !== "/" ) s.setAttribute(key, attrs[key]);
+			}
+		}
+
+		d.getElementsByTagName("head")[0].appendChild(s);
+		if (cb) s.onload = cb;
+	};
+
+	FP.sendEvt = (evt_name, details_a) => {
+        var details = details_a ? { 'detail' : details_a } : {},
+            fp_event = new CustomEvent( evt_name, details );
+        document.dispatchEvent(fp_event);
+    };
+
+	FP.prepareProduct = ( type, id, data ) => {
+		
+		if ( type !== "cart_item" ) fpdata.woo.products[id] = fpdata.woo.products[id] ? { ...fpdata.woo.products[id], ...data } : data;
+		
+		if ( type == 'single' || type == 'teaser' ) {
+
+			// prepare products after all load
+			if ( fp.vars.wooImpressTimeout ) clearTimeout( fp.vars.wooImpressTimeout );
+			fp.vars.wooImpressTimeout = setTimeout( () => FP.runFn( "FP.fns.prepare_teaser_and_single" ), 200 );
+		}
+    };
+
+	// CHECK FOR BOT TRAFFIC
+	// -- modified version of https://stackoverflow.com/a/65563155/7702522
+	
+	// BOT CHECK (instant)
+	fpdata.is_robot = (() => {
+		
+		// SMALL list
+		if ( fp.vars.bot_list == "basic" ) {
+			
+			const robots = new RegExp([/bot/,/spider/,/crawl/,/APIs-Google/,/AdsBot/,/Googlebot/,/mediapartners/,/Google Favicon/,/FeedFetcher/,/Google-Read-Aloud/,/googleweblight/,/bingbot/,/yandex/,/baidu/,/duckduck/,/Yahoo Link Preview/,/ia_archiver/,/facebookexternalhit/,/pinterest\.combot/,/redditbot/,/slackbot/,/Twitterbot/,/WhatsApp/,/S[eE][mM]rushBot/].map((r) => r.source).join("|"),"i");
+
+			return robots.test(navigator.userAgent);
+
+		// BIG list
+		} else if ( fp.vars.bot_list == "big" ) {
+
+			const robots = new RegExp([
+				/Googlebot/, /AdsBot/, /Feedfetcher-Google/, /Mediapartners-Google/, /Mediapartners/, /APIs-Google/, 
+				/Google-InspectionTool/, /Storebot-Google/, /GoogleOther/, /bingbot/, /Slurp/, /wget/, /LinkedInBot/, 
+				/Python-urllib/, /python-requests/, /aiohttp/, /httpx/, /libwww-perl/, /httpunit/, /Nutch/, 
+				/Go-http-client/, /phpcrawl/, /msnbot/, /jyxobot/, /FAST-WebCrawler/, /FAST Enterprise Crawler/, 
+				/BIGLOTRON/, /Teoma/, /convera/, /seekbot/, /Gigabot/, /Gigablast/, /exabot/, /ia_archiver/, 
+				/GingerCrawler/, /webmon/, /HTTrack/, /grub\.org/, /UsineNouvelleCrawler/, /antibot/, 
+				/netresearchserver/, /speedy/, /fluffy/, /findlink/, /msrbot/, /panscient/, /yacybot/, /AISearchBot/, 
+				/ips-agent/, /tagoobot/, /MJ12bot/, /woriobot/, /yanga/, /buzzbot/, /mlbot/, /yandex\.combots/, 
+				/purebot/, /Linguee Bot/, /CyberPatrol/, /voilabot/, /Baiduspider/, /citeseerxbot/, /spbot/, 
+				/twengabot/, /postrank/, /Turnitin/, /scribdbot/, /page2rss/, /sitebot/, /linkdex/, /Adidxbot/, 
+				/ezooms/, /dotbot/, /Mail\.RU_Bot/, /discobot/, /heritrix/, /findthatfile/, /europarchive\.org/, 
+				/NerdByNature\.Bot/, /sistrix crawler/, /Ahrefs/, /fuelbot/, /CrunchBot/, /IndeedBot/, 
+				/mappydata/, /woobot/, /ZoominfoBot/, /PrivacyAwareBot/, /Multiviewbot/, /SWIMGBot/, /Grobbot/, 
+				/eright/, /Apercite/, /semanticbot/, /Aboundex/, /domaincrawler/, /wbsearchbot/, /summify/, /CCBot/, 
+				/edisterbot/, /SeznamBot/, /ec2linkfinder/, /gslfbot/, /aiHitBot/, /intelium_bot/, 
+				/facebookexternalhit/, /Yeti/, /RetrevoPageAnalyzer/, /lb-spider/, /Sogou/, /lssbot/, /careerbot/, 
+				/wotbox/, /wocbot/, /ichiro/, /DuckDuckBot/, /lssrocketcrawler/, /drupact/, /webcompanycrawler/, 
+				/acoonbot/, /openindexspider/, /gnam gnam spider/, /web-archive-net\.com\.bot/, /backlinkcrawler/, 
+				/coccoc/, /integromedb/, /content crawler spider/, /toplistbot/, /it2media-domain-crawler/, 
+				/ip-web-crawler\.com/, /siteexplorer\.info/, /elisabot/, /proximic/, /changedetection/, /arabot/, 
+				/WeSEE:Search/, /niki-bot/, /CrystalSemanticsBot/, /rogerbot/, /360Spider/, /psbot/, 
+				/InterfaxScanBot/, /CC Metadata Scaper/, /g00g1e\.net/, /GrapeshotCrawler/, /urlappendbot/, 
+				/brainobot/, /fr-crawler/, /binlar/, /SimpleCrawler/, /Twitterbot/, /cXensebot/, /smtbot/, 
+				/bnf\.fr_bot/, /A6-Indexer/, /ADmantX/, /Facebot/, /OrangeBot/, /memorybot/, /AdvBot/, 
+				/MegaIndex/, /SemanticScholarBot/, /ltx71/, /nerdybot/, /xovibot/, /BUbiNG/, /Qwantify/, 
+				/archive\.org_bot/, /Applebot/, /TweetmemeBot/, /crawler4j/, /findxbot/, /SemrushBot/, 
+				/yoozBot/, /lipperhey/, /Y!J/, /Domain Re-Animator Bot/, /AddThis/, /Screaming Frog SEO Spider/, 
+				/MetaURI/, /Scrapy/, /Livelapbot/, /OpenHoseBot/, /CapsuleChecker/, /collection@infegy\.com/, 
+				/IstellaBot/, /DeuSu/, /betaBot/, /Cliqzbot/, /MojeekBot/, /netEstate NE Crawler/, 
+				/SafeSearch microdata crawler/, /Gluten Free Crawler/, /Sonic/, /Sysomos/, /Trove/, /deadlinkchecker/, 
+				/Slack-ImgProxy/, /Embedly/, /RankActiveLinkBot/, /iskanie/, /SafeDNSBot/, /SkypeUriPreview/, 
+				/Veoozbot/, /Slackbot/, /redditbot/, /datagnionbot/, /Google-Adwords-Instant/, /adbeat_bot/, 
+				/WhatsApp/, /contxbot/, /pinterest\.combot/, /electricmonk/, /GarlikCrawler/, /BingPreview/, 
+				/vebidoobot/, /FemtosearchBot/, /Yahoo Link Preview/, /MetaJobBot/, /DomainStatsBot/, /mindUpBot/, 
+				/Daum/, /Jugendschutzprogramm-Crawler/, /Xenu Link Sleuth/, /Pcore-HTTP/, /moatbot/, /KosmioBot/, 
+				/pingdom/, /AppInsights/, /PhantomJS/, /Gowikibot/, /PiplBot/, /Discordbot/, /TelegramBot/, 
+				/Jetslide/, /newsharecounts/, /James BOT/, /Barkrowler/, /TinEye/, /SocialRankIOBot/, 
+				/trendictionbot/, /Ocarinabot/, /epicbot/, /Primalbot/, /DuckDuckGo-Favicons-Bot/, /GnowitNewsbot/, 
+				/Leikibot/, /LinkArchiver/, /YaK/, /PaperLiBot/, /Digg Deeper/, /dcrawl/, /Snacktory/, /AndersPinkBot/, 
+				/Fyrebot/, /EveryoneSocialBot/, /Mediatoolkitbot/, /Luminator-robots/, /ExtLinksBot/, /SurveyBot/, 
+				/NING/, /okhttp/, /Nuzzel/, /omgili/, /PocketParser/, /YisouSpider/, /um-LN/, /ToutiaoSpider/, 
+				/MuckRack/, /Jamie's Spider/, /AHC/, /NetcraftSurveyAgent/, /Laserlikebot/, /^Apache-HttpClient/, 
+				/AppEngine-Google/, /Jetty/, /Upflow/, /Thinklab/, /Traackr\.com/, /Twurly/, /Mastodon/, /http_get/, 
+				/DnyzBot/, /botify/, /007ac9 Crawler/, /BehloolBot/, /BrandVerity/, /check_http/, /BDCbot/, 
+				/ZumBot/, /EZID/, /ICC-Crawler/, /ArchiveBot/, /^LCC /, /filterdb\.iss\.netcrawler/, /BLP_bbot/, 
+				/BomboraBot/, /Buck/, /Companybook-Crawler/, /Genieo/, /magpie-crawler/, /MeltwaterNews/,
+				/Moreover/,/newspaper/,/ScoutJet/,/sentry/,/StorygizeBot/,/UptimeRobot/,/OutclicksBot/,
+				/seoscanners/,/Hatena/,/Google Web Preview/,/MauiBot/,/AlphaBot/,/SBL-BOT/,/IAS crawler/,
+				/adscanner/,/Netvibes/,/acapbot/,/Baidu-YunGuanCe/,/bitlybot/,/blogmuraBot/,/Bot\.AraTurka\.com/,
+				/bot-pge\.chlooe\.com/,/BoxcarBot/,/BTWebClient/,/ContextAd Bot/,/Digincore bot/,/Disqus/,/Feedly/,
+				/Fetch/,/Fever/,/Flamingo_SearchEngine/,/FlipboardProxy/,/g2reader-bot/,/G2 Web Services/,/imrbot/,
+				/K7MLWCBot/,/Kemvibot/,/Landau-Media-Spider/,/linkapediabot/,/vkShare/,/Siteimprove\.com/,/BLEXBot/,
+				/DareBoost/,/ZuperlistBot/,/Miniflux/,/Feedspot/,/Diffbot/,/SEOkicks/,/tracemyfile/,/Nimbostratus-Bot/,
+				/zgrab/,/PR-CY\.RU/,/AdsTxtCrawler/,/Datafeedwatch/,/Zabbix/,/TangibleeBot/,/google-xrawler/,/axios/,
+				/Amazon CloudFront/,/Pulsepoint/,/CloudFlare-AlwaysOnline/,/Google-Structured-Data-Testing-Tool/,
+				/WordupInfoSearch/,/WebDataStats/,/HttpUrlConnection/,/Seekport Crawler/,/ZoomBot/,/VelenPublicWebCrawler/,
+				/MoodleBot/,/jpg-newsbot/,/outbrain/,/W3C_Validator/,/Validator\.nu/,/W3C-checklink/,/W3C-mobileOK/,
+				/W3C_I18n-Checker/,/FeedValidator/,/W3C_CSS_Validator/,/W3C_Unicorn/,/Google-PhysicalWeb/,/Blackboard/,
+				/ICBot/,/BazQux/,/Twingly/,/Rivva/,/Experibot/,/awesomecrawler/,/Dataprovider\.com/,/GroupHigh/,
+				/theoldreader\.com/,/AnyEvent/,/Uptimebot\.org/,/Nmap Scripting Engine/,/2ip\.ru/,/Clickagy/,
+				/Caliperbot/,/MBCrawler/,/online-webceo-bot/,/B2B Bot/,/AddSearchBot/,/Google Favicon/,/HubSpot/,
+				/Chrome-Lighthouse/,/HeadlessChrome/,/CheckMarkNetwork/,/www\.uptime\.com/,/Streamline3Bot/,/serpstatbot/,
+				/MixnodeCache/,/^curl/,/SimpleScraper/,/RSSingBot/,/Jooblebot/,/fedoraplanet/,/Friendica/,/NextCloud/,
+				/Tiny Tiny RSS/,/RegionStuttgartBot/,/Bytespider/,/Datanyze/,/Google-Site-Verification/,/TrendsmapResolver/,
+				/tweetedtimes/,/NTENTbot/,/Gwene/,/SimplePie/,/SearchAtlas/,/Superfeedr/,/feedbot/,/UT-Dorkbot/,/Amazonbot/,
+				/SerendeputyBot/,/Eyeotabot/,/officestorebot/,/Neticle Crawler/,/SurdotlyBot/,/LinkisBot/,/AwarioSmartBot/,
+				/AwarioRssBot/,/RyteBot/,/FreeWebMonitoring SiteChecker/,/AspiegelBot/,/NAVER Blog Rssbot/,/zenback bot/,
+				/SentiBot/,/Domains Project/,/Pandalytics/,/VKRobot/,/bidswitchbot/,/tigerbot/,/NIXStatsbot/,/Atom Feed Robot/,
+				/curebot/,/PagePeeker/,/Vigil/,/rssbot/,/startmebot/,/JobboerseBot/,/seewithkids/,/NINJA bot/,/Cutbot/,
+				/BublupBot/,/BrandONbot/,/RidderBot/,/Taboolabot/,/Dubbotbot/,/FindITAnswersbot/,/infoobot/,/Refindbot/,
+				/BlogTraffic\d\.\d+ Feed-Fetcher/,/SeobilityBot/,/Cincraw/,/Dragonbot/,/VoluumDSP-content-bot/,/FreshRSS/,
+				/BitBot/,/^PHP-Curl-Class/,/Google-Certificates-Bridge/,/centurybot/,/Viber/,/e\.ventures Investment Crawler/,
+				/evc-batch/,/PetalBot/,/virustotal/,/(^| )PTST/,/minicrawler/,/Cookiebot/,/trovitBot/,/seostar\.co/,/IonCrawl/,
+				/Uptime-Kuma/,/SeekportBot/,/FreshpingBot/,/Feedbin/,/CriteoBot/,/Snap URL Preview Service/,/Better Uptime Bot/,
+				/RuxitSynthetic/,/Google-Read-Aloud/,/ValveSteam/,/OdklBot/,/GPTBot/,/ChatGPT-User/,/YandexRenderResourcesBot/,
+				/LightspeedSystemsCrawler/,/ev-crawler/,/BitSightBot/,/woorankreview/,/Google-Safety/,/AwarioBot/,/DataForSeoBot/,
+				/Linespider/,/WellKnownBot/,/A Patent Crawler/,/StractBot/,/search\.marginalia\.nu/,/YouBot/,/Nicecrawler/,/Neevabot/,
+				/BrightEdge Crawler/,/SiteCheckerBotCrawler/,/TombaPublicWebCrawler/,/CrawlyProjectCrawler/,/KomodiaBot/,/KStandBot/,
+				/CISPA Webcrawler/,/MTRobot/,/hyscore\.io/,/AlexandriaOrgBot/,/2ip bot/,/Yellowbrandprotectionbot/,/SEOlizer/,
+				/vuhuvBot/,/INETDEX-BOT/,/Synapse/,/t3versionsBot/,/deepnoc/,/Cocolyzebot/,/hypestat/,/ReverseEngineeringBot/,
+				/sempi\.tech/,/Iframely/,/MetaInspector/,/node-fetch/,/lkxscan/,/python-opengraph/,/OpenGraphCheck/,
+				/developers\.google\.com\+websnippet/,/SenutoBot/,/MaCoCu/,/NewsBlur/,/inoreader/,/NetSystemsResearch/,/PageThing/,
+				/WordPress/,/PhxBot/,/ImagesiftBot/,/Expanse/,/InternetMeasurement/,/^BW/,/GeedoBot/,/Audisto Crawler/,
+				/PerplexityBot/,/claudebot/,/Monsidobot/,/GroupMeBot/].map((r) => r.source).join("|"),"i");
+
+				return robots.test(navigator.userAgent);
+
+		} else {
+			return false;
+		};
+	})();
+
+	// GENERATE A RANDOM STRING FOR VARIOUS USES
+	fp.random = FP.getRandomStr(7);
+
+	// GTAG & GTM STUFF
+
+	// First, we set the dataLayers for GA and GAds (and GTM DataLayer if it has no DL Protection enabled)
+
+	window.dataLayer = window.dataLayer || [];
+	window.gtag = function(){window.dataLayer.push(arguments);}
+
+	// next, we set a separate GTM DataLayer if it has DL Protection enabled
+
+	if ( fp.gtm ) {
+		fp.gtm.datalayer = ! fp.gtm.datalayer || fp.gtm.datalayer == "default" ? "dataLayer" : "fupi_dataLayer";
+		if ( fp.gtm.datalayer == "fupi_dataLayer" ){
+			window[fp.gtm.datalayer] = window[fp.gtm.datalayer] || [];
+			window.fupi_gtm_gtag = function(){window[fp.gtm.datalayer].push(arguments);} // gtag used for consents
+		}
+	};
+
+	// UPDATE COOKIE DATA - fupi_cookies and fpdata.cookies
+
+	let magic_keyw = FP.getUrlParamByName( fp.vars.magic_keyword ),
+		ga4_debug = FP.getUrlParamByName("ga4_debug"),
+		cookies = FP.readCookie('fp_cookie');
+	
+	cookies = cookies ? JSON.parse(cookies) : false;
+
+	fpdata.cookies = false;
+
+	if ( magic_keyw && magic_keyw == 'off' ){
+
+		var updated_cookies = { 'stats' : false, 'personalisation' : false, 'marketing' : false, 'disabled' : true };
+
+		fp.vars.track_current_user = false;
+		FP.setCookie('fp_cookie', JSON.stringify(updated_cookies), 7300 );
+		fpdata.cookies = updated_cookies;
+
+	} else if ( ga4_debug ){
+
+		if ( ga4_debug == 'on' ) {
+			
+			var updated_cookies = { 'stats' : true, 'personalisation' : true, 'marketing' : true, 'disabled' : false, 'ga4_debug' : 'on' };
+	
+			if ( cookies && cookies.pp_pub ) updated_cookies.pp_pub = cookies.pp_pub;
+			if ( cookies && cookies.tools ) updated_cookies.tools = cookies.tools;
+	
+			FP.setCookie('fp_cookie', JSON.stringify(updated_cookies), 7300 );
+			fpdata.cookies = updated_cookies;
+
+		} else if ( ga4_debug == 'off' ) {
+			var updated_cookies = { 'stats' : true, 'personalisation' : true, 'marketing' : true, 'disabled' : false };
+	
+			if ( cookies && cookies.pp_pub ) updated_cookies.pp_pub = cookies.pp_pub;
+			if ( cookies && cookies.tools ) updated_cookies.tools = cookies.tools;
+	
+			FP.setCookie('fp_cookie', JSON.stringify(updated_cookies), 7300 );
+			fpdata.cookies = updated_cookies;
+		}
+
+	} else if ( FP.getUrlParamByName("reset_cookies") || ( magic_keyw && ( magic_keyw == 'reset' || magic_keyw == 'on' ) ) ){
+
+		FP.deleteCookie('fp_cookie');
+
+	} else {
+
+		var changed = false;
+
+		if ( cookies ) {
+			if ( cookies.disabled ) {
+
+				var updated_cookies = { 'stats' : false, 'personalisation' : false, 'marketing' : false, 'disabled' : true };
+				
+				fp.vars.track_current_user = false;
+				FP.setCookie('fp_cookie', JSON.stringify(updated_cookies), 7300 );
+				fpdata.cookies = updated_cookies;
+
+			} else if ( fp.notice ) {
+
+				if ( fp.notice.ask_for_consent_again ){
+
+					if ( fp.notice.priv_policy_update ) {
+						if ( ! cookies.pp_pub || cookies.pp_pub != fp.notice.priv_policy_update ) changed = true;
+					}
+					
+					if ( fp.tools ){
+						if ( ! cookies.tools || ! fp.tools.every( id => cookies.tools.includes(id) ) ) changed = true;
+					}
+				}
+		
+				if ( changed ) {
+					FP.deleteCookie('fp_cookie');
+				} else {
+					fpdata.cookies = cookies;
+					if ( fpdata.cookies.disabled ) fp.vars.track_current_user = false;
+				}
+			}
+		}
+	}
+
+	//
+	// CONSENT BANNER 
+	//
+
+	
+	if ( fp.vars.track_current_user && ! fp.vars.is_customizer && fp.notice.enabled && ! fpdata.cookies && fp.notice.display_notice ) {
+		
+		// BLUR BACKGROUND
+		if ( fp.notice.blur_page ) {
+			document.getElementsByTagName( 'html' )[0].classList.add('fupi_blur');
+		}
+		
+		// LOCK PAGESCROLL
+		if ( fp.notice.scroll_lock ) {
+			document.getElementsByTagName( 'html' )[0].classList.add('fupi_scroll_lock');
+		}
+	}
+
+	FP.updateConsents = () => {
+
+		if ( fp.vars.debug ) console.log('[FP] Updating consents');
+		
+		// if the user made a choice in the past
+		if ( fpdata.cookies ){
+			fpdata.consents = {
+				'can_track_stats' : fpdata.cookies.stats || false,
+				'can_track_pers' : fpdata.cookies.personalisation || false,
+				'can_track_market' : fpdata.cookies.marketing || false,
+			};
+
+		// if no choice was made in the past
+		} else {
+			
+			// deny all if consent banner is in optin mode
+			if ( fp.notice.enabled && fp.notice.mode == "optin" ) {
+				fpdata.consents = {
+					'can_track_stats' : false,
+					'can_track_pers' : false,
+					'can_track_market' : false,
+				}
+			
+			// agree to all if consent banner is disabled or we are in optout or notification mode
+			} else {
+			 	fpdata.consents = {
+					'can_track_stats' : true,
+					'can_track_pers' : true,
+					'can_track_market' : true,
+				}
+			}
+		}
+
+		if ( ! fp.vars.is_customizer ) {
+		
+			// Set GTAG consents
+
+			["gtag", "fupi_gtm_gtag"].forEach( tag_name => {
+
+				if ( tag_name == "fupi_gtm_gtag" && ! window.fupi_gtm_gtag ) return;
+
+				// if the user made a choice in the past
+				if ( fpdata.cookies ){
+
+					window[tag_name]("consent", "default", {
+						"ad_storage": "denied",
+						"ad_user_data" : "denied",
+						"ad_personalization" : "denied",
+						"analytics_storage": "denied",
+						"personalization_storage": "denied",
+						"functionality_storage": "denied",
+						"security_storage": "granted",
+					});
+					
+					window[tag_name]("consent", "update", {
+						"ad_storage": fpdata.cookies.marketing ? "granted" : "denied",
+						"ad_user_data" : fpdata.cookies.marketing ? "granted" : "denied",
+						"ad_personalization" : fpdata.cookies.marketing ? "granted" : "denied",
+						"analytics_storage": fpdata.cookies.stats ? "granted" : "denied",
+						"personalization_storage": fpdata.cookies.personalisation ? "granted" : "denied",
+						"functionality_storage": fpdata.cookies.personalisation ? "granted" : "denied",
+						"security_storage": "granted",
+					});
+					
+					if ( fp.vars.debug ) console.log("[FP] Google consents set to user choices");
+				
+				// if no choice was made in the past
+				} else {
+					
+					// deny all if consent banner is in optin mode
+					if ( fp.notice.enabled && fp.notice.mode == "optin" ) {
+						
+						window[tag_name]("consent", "default", {
+							"ad_storage": "denied",
+							"ad_user_data" : "denied",
+							"ad_personalization" : "denied",
+							"analytics_storage": "denied",
+							"personalization_storage": "denied",
+							"functionality_storage": "denied",
+							"security_storage": "granted",
+						});
+					
+						if ( fp.vars.debug ) console.log("[FP] All Google consents denied");
+					
+					// agree to all if consent banner is disabled or we are in optout or notification mode
+					} else {
+						
+						window[tag_name]("consent", "default", {
+							"ad_storage": "granted",
+							"ad_user_data" : "granted",
+							"ad_personalization" : "granted",
+							"analytics_storage": "granted",
+							"personalization_storage": "granted",
+							"functionality_storage": "granted",
+							"security_storage": "granted",
+						});
+					
+						if ( fp.vars.debug ) console.log("[FP] All Google consents granted");
+					};
+				}
+			} );
+			
+			// we set URL Passthrough for standard GTAG
+			if ( fp.notice.enabled && fp.notice.gtag_no_cookie_mode && fp.notice.url_passthrough && ( fp.notice.mode == "optin" || fp.notice.mode == "optout" ) ) {
+				window.gtag("set", "url_passthrough", true);
+			};
+		}
+    }
+	
+	let uses_geo = false;
+
+	FP.postToServer = ( event_data_a, cb = false ) => {
+
+		if ( fpdata.is_robot ) return;
+		if ( fp.vars.debug ) console.log( "[FP] Posting to server", event_data_a );
+
+		let fetch_url = fp.vars.server_method == "rest" ? "/index.php?rest_route=/fupi/v1/sender" : "/wp-admin/admin-ajax.php?action=fupi_ajax";
+
+		if ( fp.vars.debug || event_data_a[0][0] == 'cdb') {
+		
+			fetch( fetch_url, {
+				method: "POST",
+				body: JSON.stringify( event_data_a ),
+				credentials: 'same-origin',
+				headers: {
+					"Content-type": "application/json; charset=UTF-8",
+					// "X-WP-Nonce": fp_nonce
+				}
+			})
+			.then((response) => response.json())
+			.then((json) => {
+				if ( cb ) { 
+					cb(json);
+				} else {
+					console.log( "[FP] Server response", json);
+				}
+			});
+
+		} else {
+
+			fetch( fetch_url, {
+				method: "POST",
+				credentials: 'same-origin',
+				body: JSON.stringify( event_data_a ),
+				headers: {
+					"Content-type": "application/json; charset=UTF-8",
+					// "X-WP-Nonce": fp_nonce
+				}
+			});
+		}
+	};
+
+	if ( ! uses_geo ) {
+		fpdata.country = 'unknown';
+		FP.updateConsents();
+		fp.ready = true;
+	}
+
+})(FP);</script><!--/noptimize--><script>(function(html){html.className = html.className.replace(/\bno-js\b/,'js')})(document.documentElement);</script>
+<meta name='robots' content='index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<!-- This site is optimized with the Yoast SEO plugin v25.0 - https://yoast.com/wordpress/plugins/seo/ -->
+	<title>Kontakty - Felden Ranch</title>
+	<link rel="canonical" href="index.html" />
+	<meta property="og:locale" content="cs_CZ" />
+	<meta property="og:type" content="article" />
+	<meta property="og:title" content="Kontakty - Felden Ranch" />
+	<meta property="og:url" content="index.html" />
+	<meta property="og:site_name" content="Felden Ranch" />
+	<meta property="article:modified_time" content="2024-06-27T09:31:38+00:00" />
+	<meta property="og:image" content="../wp-content/uploads/white-mail-icon-8.png" />
+	<meta name="twitter:card" content="summary_large_image" />
+	<script type="application/ld+json" class="yoast-schema-graph">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://www.feldenranch.cz/kontakty/","url":"https://www.feldenranch.cz/kontakty/","name":"Kontakty - Felden Ranch","isPartOf":{"@id":"https://www.feldenranch.cz/#website"},"primaryImageOfPage":{"@id":"https://www.feldenranch.cz/kontakty/#primaryimage"},"image":{"@id":"https://www.feldenranch.cz/kontakty/#primaryimage"},"thumbnailUrl":"https://www.feldenranch.cz/wp-content/uploads/white-mail-icon-8.png","datePublished":"2022-08-05T05:49:48+00:00","dateModified":"2024-06-27T09:31:38+00:00","breadcrumb":{"@id":"https://www.feldenranch.cz/kontakty/#breadcrumb"},"inLanguage":"cs","potentialAction":[{"@type":"ReadAction","target":["https://www.feldenranch.cz/kontakty/"]}]},{"@type":"ImageObject","inLanguage":"cs","@id":"https://www.feldenranch.cz/kontakty/#primaryimage","url":"https://www.feldenranch.cz/wp-content/uploads/white-mail-icon-8.png","contentUrl":"https://www.feldenranch.cz/wp-content/uploads/white-mail-icon-8.png","width":436,"height":330},{"@type":"BreadcrumbList","@id":"https://www.feldenranch.cz/kontakty/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Domů","item":"https://www.feldenranch.cz/"},{"@type":"ListItem","position":2,"name":"Kontakty"}]},{"@type":"WebSite","@id":"https://www.feldenranch.cz/#website","url":"https://www.feldenranch.cz/","name":"Felden Ranch","description":"Ubytování v apartmánech v Lužických horách blízko Jablonného v Podještědí","publisher":{"@id":"https://www.feldenranch.cz/#organization"},"potentialAction":[{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://www.feldenranch.cz/?s={search_term_string}"},"query-input":{"@type":"PropertyValueSpecification","valueRequired":true,"valueName":"search_term_string"}}],"inLanguage":"cs"},{"@type":"Organization","@id":"https://www.feldenranch.cz/#organization","name":"ANFRI TRADE s.r.o.","url":"https://www.feldenranch.cz/","logo":{"@type":"ImageObject","inLanguage":"cs","@id":"https://www.feldenranch.cz/#/schema/logo/image/","url":"https://www.feldenranch.cz/wp-content/uploads/felden-ranch-logo-simple.svg","contentUrl":"https://www.feldenranch.cz/wp-content/uploads/felden-ranch-logo-simple.svg","width":1,"height":1,"caption":"ANFRI TRADE s.r.o."},"image":{"@id":"https://www.feldenranch.cz/#/schema/logo/image/"}}]}</script>
+	<!-- / Yoast SEO plugin. -->
+
+
+<link rel='prefetch' href='../wp-content/themes/flatsome/assets/js/flatsome59e2.js?ver=51d1c732cb1803d92751' />
+<link rel='prefetch' href='../wp-content/themes/flatsome/assets/js/chunk.slider34a7.js?ver=3.19.2' />
+<link rel='prefetch' href='../wp-content/themes/flatsome/assets/js/chunk.popups34a7.js?ver=3.19.2' />
+<link rel='prefetch' href='../wp-content/themes/flatsome/assets/js/chunk.tooltips34a7.js?ver=3.19.2' />
+<link rel="alternate" type="application/rss+xml" title="Felden Ranch &raquo; RSS zdroj" href="../feed/index.html" />
+<link rel="alternate" type="application/rss+xml" title="Felden Ranch &raquo; RSS komentářů" href="../comments/feed/index.html" />
+<link rel="alternate" title="oEmbed (JSON)" type="application/json+oembed" href="../wp-json/oembed/1.0/embed1927.json?url=https%3A%2F%2Fwww.feldenranch.cz%2Fkontakty%2F" />
+<link rel="alternate" title="oEmbed (XML)" type="text/xml+oembed" href="../wp-json/oembed/1.0/embed0818?url=https%3A%2F%2Fwww.feldenranch.cz%2Fkontakty%2F&amp;format=xml" />
+<style id='wp-img-auto-sizes-contain-inline-css' type='text/css'>
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<link rel='stylesheet' id='fupi-consb-css' href='../wp-content/plugins/full-picture-analytics-cookie-notice/public/modules/cook/css/fupi-consb.min.css' type='text/css' media='all' />
+<link rel='stylesheet' id='hb-front-end-style-css' href='../wp-content/plugins/hbook/front-end/css/hbook.css' type='text/css' media='all' />
+<link rel='stylesheet' id='flatsome-main-css' href='../wp-content/themes/flatsome/assets/css/flatsome.css' type='text/css' media='all' />
+<style id='flatsome-main-inline-css' type='text/css'>
+@font-face {
+				font-family: "fl-icons";
+				font-display: block;
+				src: url(../wp-content/themes/flatsome/assets/css/icons/fl-icons6107.eot?v=3.19.2);
+				src:
+					url(../wp-content/themes/flatsome/assets/css/icons/fl-icons.eot#iefix?v=3.19.2) format("embedded-opentype"),
+					url(../wp-content/themes/flatsome/assets/css/icons/fl-icons6107.woff2?v=3.19.2) format("woff2"),
+					url(../wp-content/themes/flatsome/assets/css/icons/fl-icons6107.ttf?v=3.19.2) format("truetype"),
+					url(../wp-content/themes/flatsome/assets/css/icons/fl-icons6107.woff?v=3.19.2) format("woff"),
+					url(../wp-content/themes/flatsome/assets/css/icons/fl-icons6107.svg?v=3.19.2#fl-icons) format("svg");
+			}
+/*# sourceURL=flatsome-main-inline-css */
+</style>
+<script type="text/javascript" src="../wp-content/plugins/full-picture-analytics-cookie-notice/public/common/fupi-helpers.js" id="fupi-helpers-js-js"></script>
+<script type="text/javascript" src="../wp-content/plugins/full-picture-analytics-cookie-notice/public/modules/gtools/fupi-ga4.js" id="fupi-ga4-head-js-js"></script>
+<script type="text/javascript" src="../wp-content/plugins/full-picture-analytics-cookie-notice/public/modules/gtools/fupi-gtg.js" id="fupi-gtg-head-js-js"></script>
+<script type="text/javascript" src="../wp-includes/js/jquery/jquery.min.js" id="jquery-core-js"></script>
+<link rel="https://api.w.org/" href="../wp-json/index.html" /><link rel="alternate" title="JSON" type="application/json" href="../wp-json/wp/v2/pages/75.json" /><style type="text/css">
+@charset "UTF-8";
+/* vloženo do druhého menu, netřeba schovávat
+#menu-item-1093, #menu-item-1095 {
+    display: none;
+}*/
+@media (max-width: 767px) {
+  .hp-main-image {
+    min-height: 200px !important;
+  }
+}
+.row .btn {
+  display: inline-block;
+  background-color: #7f3830;
+  color: #fff;
+  padding: 5px 10px;
+  margin-bottom: 15px !important;
+  border-radius: 5px;
+}
+.row .btn:hover {
+  background-color: #582a24;
+}
+.ceny {
+  display: none;
+  flex-wrap: wrap;
+  column-gap: 20px;
+  justify-content: center;
+}
+.ceny > div {
+  background-color: rgba(88, 42, 36, 0.76);
+  color: #fff;
+  padding: 5px 15px;
+  border-radius: 5px;
+}
+.postid-24 .ceny.ap1 {
+  display: flex;
+}
+.postid-55 .ceny.ap2 {
+  display: flex;
+}
+.postid-65 .ceny.ap3 {
+  display: flex;
+}
+.postid-150 .ceny.ap4 {
+  display: flex;
+}
+.postid-157 .ceny.ap5 {
+  display: flex;
+}
+.postid-166 .ceny.ap6 {
+  display: flex;
+}
+/*stranka apartmany*/
+.page-id-49 .ceny-nadpis {
+  text-align: left;
+}
+.page-id-49 .ceny-dodatek {
+  display: none;
+}
+.page-id-49 .ap1r .ceny.ap1 {
+  display: flex;
+  grid-row-gap: 10px;
+  justify-content: flex-start;
+}
+.page-id-49 .ap2r .ceny.ap2 {
+  display: flex;
+  grid-row-gap: 10px;
+  justify-content: flex-start;
+}
+.page-id-49 .ap3r .ceny.ap3 {
+  display: flex;
+  grid-row-gap: 10px;
+  justify-content: flex-start;
+}
+.page-id-49 .ap4r .ceny.ap4 {
+  display: flex;
+  grid-row-gap: 10px;
+  justify-content: flex-start;
+}
+.page-id-49 .ap5r .ceny.ap5 {
+  display: flex;
+  grid-row-gap: 10px;
+  justify-content: flex-start;
+}
+.page-id-49 .ap6r .ceny.ap6 {
+  display: flex;
+  grid-row-gap: 10px;
+  justify-content: flex-start;
+}
+/*Sal*/
+.postid-647 .ceny-text {
+  display: none;
+}
+.small-12:has(.ceny) {
+  text-align: center;
+}
+@media (max-width: 767px) {
+  .single-hb_accommodation .col-inner {
+    padding-left: 15px !important;
+    padding-right: 15px !important;
+  }
+  .mobile-nav > li > a {
+    padding-left: 20px;
+    z-index: 999;
+  }
+  .mobile-nav {
+    z-index: 999;
+  }
+}
+.bily-text a {
+  color: #fff;
+}
+.bily-text a:hover {
+  color: #c31e1e;
+}
+.bily-text .wp-image-395 {
+  margin-left: 6px;
+}
+.bily-text .wp-image-397 {
+  margin-left: 3px;
+}
+.footer-secondary img {
+  margin-left: 10px;
+}
+</style>
+<meta name="google-site-verification" content="M0MLDWfOPvEqQSsAAftYoIuUapBY6bPBQMPGXw-6pSA" />
+				<style type="text/css">.hb-booking-search-form { max-width: 950px; }</style>
+							<style type="text/css">.hb-accom-list { max-width: 950px; }</style>
+							<style type="text/css">.hb-booking-details-form { max-width: 950px; }</style>
+							<style type="text/css">.hb-booking-search-form, .hb-accom-list, .hb-booking-details-form { margin: 0 auto; }</style>
+			<style type="text/css">.hb-datepick-popup-wrapper, .hb-datepick-wrapper { background: #ffffff; }.hb-day-available, .hb-day-taken-start, .hb-day-taken-end, .hb-avail-caption-available { background: #ffffff; }.hb-dp-day-past, .hb-dp-day-closed, .hb-dp-day-not-selectable, .hb-dp-day-past.hb-day-taken-start:before, .hb-dp-day-past.hb-day-taken-end:before, .hb-dp-day-past.hb-day-fully-taken,.hb-dp-day-closed.hb-day-taken-start:before, .hb-dp-day-closed.hb-day-taken-end:before, .hb-dp-day-closed.hb-day-fully-taken { background: #dddddd; }.hb-dp-day-past, .hb-dp-day-closed, .hb-dp-day-not-selectable, .hb-dp-day-no-check-in { color: #888888; }.hb-dp-day-check-in, .hb-dp-day-check-out { background: #ccf7cc; }.hb-day-taken-start:before, .hb-day-taken-end:before, .hb-day-fully-taken, .hb-avail-caption-occupied { background: #f7d7dc; }.hb-dp-cmd-wrapper a, .hb-dp-cmd-close, .hb-people-popup-wrapper-close { background: #333333; }.hb-dp-cmd-wrapper a:hover, .hb-dp-cmd-close:hover, .hb-people-popup-wrapper-close:hover { background: #6f6f6f; }.hb-dp-cmd-wrapper a.hb-dp-disabled { background: #aaaaaa; }.hb-dp-cmd-wrapper a, .hb-dp-cmd-wrapper a:hover, a.hb-dp-cmd-close, a.hb-dp-cmd-close:hover, a.hb-people-popup-wrapper-close, a.hb-people-popup-wrapper-close:hover { color: #ffffff; }.hb-dp-multi .hb-dp-month:not(.first), .hb-dp-month-row + .hb-dp-month-row, .hb-datepick-legend { border-color: #cccccc; }.hb-datepick-popup-wrapper { box-shadow: 0 0 30px rgba(0,0,0,0.33), 0 0 3px rgba(0,0,0,0.2); }.hb-availability-calendar .hb-datepick-wrapper { box-shadow: 0 0 4px rgba(0,0,0,0.5); }.hb-people-popup-wrapper { box-shadow: 0 0 30px rgba(0,0,0,0.33), 0 0 3px rgba(0,0,0,0.2); }.hb-people-popup-wrapper { background: #ffffff; }</style><link rel="icon" href="../wp-content/uploads/cropped-felden-f-icon-32x32.png" sizes="32x32" />
+<link rel="icon" href="../wp-content/uploads/cropped-felden-f-icon-192x192.png" sizes="192x192" />
+<link rel="apple-touch-icon" href="../wp-content/uploads/cropped-felden-f-icon-180x180.png" />
+<meta name="msapplication-TileImage" content="../wp-content/uploads/cropped-felden-f-icon-270x270.png" />
+<style id="custom-css" type="text/css">:root {--primary-color: #7f3830;--fs-color-primary: #7f3830;--fs-color-secondary: #61a91d;--fs-color-success: #7a9c59;--fs-color-alert: #b20000;--fs-experimental-link-color: #334862;--fs-experimental-link-color-hover: #111;}.tooltipster-base {--tooltip-color: #fff;--tooltip-bg-color: #000;}.off-canvas-right .mfp-content, .off-canvas-left .mfp-content {--drawer-width: 300px;}.container-width, .full-width .ubermenu-nav, .container, .row{max-width: 1330px}.row.row-collapse{max-width: 1300px}.row.row-small{max-width: 1322.5px}.row.row-large{max-width: 1360px}.header-main{height: 80px}#logo img{max-height: 80px}#logo{width:176px;}#logo img{padding:5px 0;}.header-bottom{min-height: 10px}.header-top{min-height: 30px}.transparent .header-main{height: 30px}.transparent #logo img{max-height: 30px}.has-transparent + .page-title:first-of-type,.has-transparent + #main > .page-title,.has-transparent + #main > div > .page-title,.has-transparent + #main .page-header-wrapper:first-of-type .page-title{padding-top: 30px;}.header.show-on-scroll,.stuck .header-main{height:70px!important}.stuck #logo img{max-height: 70px!important}.header-bg-color {background-color: rgba(255,255,255,0.9)}.header-bottom {background-color: #f1f1f1}@media (max-width: 549px) {.header-main{height: 70px}#logo img{max-height: 70px}}body{color: #595959}h1,h2,h3,h4,h5,h6,.heading-font{color: #7f3830;}body{font-size: 111%;}@media screen and (max-width: 549px){body{font-size: 100%;}}body{font-family: Livvic, sans-serif;}body {font-weight: 400;font-style: normal;}.nav > li > a {font-family: Livvic, sans-serif;}.mobile-sidebar-levels-2 .nav > li > ul > li > a {font-family: Livvic, sans-serif;}.nav > li > a,.mobile-sidebar-levels-2 .nav > li > ul > li > a {font-weight: 500;font-style: normal;}h1,h2,h3,h4,h5,h6,.heading-font, .off-canvas-center .nav-sidebar.nav-vertical > li > a{font-family: Livvic, sans-serif;}h1,h2,h3,h4,h5,h6,.heading-font,.banner h1,.banner h2 {font-weight: 500;font-style: normal;}.alt-font{font-family: "Dancing Script", sans-serif;}.alt-font {font-weight: 400!important;font-style: normal!important;}.absolute-footer, html{background-color: #3f1515}.nav-vertical-fly-out > li + li {border-top-width: 1px; border-top-style: solid;}/* Custom CSS */.hb-summary-accom-name {text-transform: capitalize;font-size: 1.1em;font-weight: bold;color: #7f3830;}.hb-summary-accom-price {font-weight: bold;}.hb-accom-title {text-transform: capitalize;font-size: 1.5em;}.hb-accom-price-caption {font-size: .8em;}.hb-final-fees-wrapper.hb-final-fees-wrapper-accom {font-weight: bold;}.hb-policies-area a {color: #054cd2;text-decoration: underline;}.hb-accom-price-total {display: none;}.hb-accom-selected-left-wrapper {display: none !important;}.hb-select-accom.hb-button-wrapper {display: inherit;}.label-new.menu-item > a:after{content:"Nové";}.label-hot.menu-item > a:after{content:"Top";}.label-sale.menu-item > a:after{content:"Sleva";}.label-popular.menu-item > a:after{content:"Oblíbené";}</style><style id="kirki-inline-styles">/* vietnamese */
+@font-face {
+  font-family: 'Livvic';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../wp-content/fonts/livvic/rnCp-x1S2hzjrlfXZ-M7inw.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Livvic';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../wp-content/fonts/livvic/rnCp-x1S2hzjrlfXZuM7inw.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Livvic';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../wp-content/fonts/livvic/rnCp-x1S2hzjrlfXaOM7.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Livvic';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(../wp-content/fonts/livvic/rnCq-x1S2hzjrlffm8Auul3DcfI.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Livvic';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(../wp-content/fonts/livvic/rnCq-x1S2hzjrlffm8Auu13DcfI.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Livvic';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(../wp-content/fonts/livvic/rnCq-x1S2hzjrlffm8AutV3D.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}/* vietnamese */
+@font-face {
+  font-family: 'Dancing Script';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../wp-content/fonts/dancing-script/If2cXTr6YS-zF4S-kcSWSVi_sxjsohD9F50Ruu7BMSo3Rep8ltA.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Dancing Script';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../wp-content/fonts/dancing-script/If2cXTr6YS-zF4S-kcSWSVi_sxjsohD9F50Ruu7BMSo3ROp8ltA.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Dancing Script';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../wp-content/fonts/dancing-script/If2cXTr6YS-zF4S-kcSWSVi_sxjsohD9F50Ruu7BMSo3Sup8.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}</style><style id='global-styles-inline-css' type='text/css'>
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--color--primary: #7f3830;--wp--preset--color--secondary: #61a91d;--wp--preset--color--success: #7a9c59;--wp--preset--color--alert: #b20000;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}:where(body) { margin: 0; }.wp-site-blocks > .alignleft { float: left; margin-right: 2em; }.wp-site-blocks > .alignright { float: right; margin-left: 2em; }.wp-site-blocks > .aligncenter { justify-content: center; margin-left: auto; margin-right: auto; }:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}.is-layout-flow > .alignleft{float: left;margin-inline-start: 0;margin-inline-end: 2em;}.is-layout-flow > .alignright{float: right;margin-inline-start: 2em;margin-inline-end: 0;}.is-layout-flow > .aligncenter{margin-left: auto !important;margin-right: auto !important;}.is-layout-constrained > .alignleft{float: left;margin-inline-start: 0;margin-inline-end: 2em;}.is-layout-constrained > .alignright{float: right;margin-inline-start: 2em;margin-inline-end: 0;}.is-layout-constrained > .aligncenter{margin-left: auto !important;margin-right: auto !important;}.is-layout-constrained > :where(:not(.alignleft):not(.alignright):not(.alignfull)){margin-left: auto !important;margin-right: auto !important;}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{padding-top: 0px;padding-right: 0px;padding-bottom: 0px;padding-left: 0px;}a:where(:not(.wp-element-button)){text-decoration: none;}:root :where(.wp-element-button, .wp-block-button__link){background-color: #32373c;border-width: 0;color: #fff;font-family: inherit;font-size: inherit;font-style: inherit;font-weight: inherit;letter-spacing: inherit;line-height: inherit;padding-top: calc(0.667em + 2px);padding-right: calc(1.333em + 2px);padding-bottom: calc(0.667em + 2px);padding-left: calc(1.333em + 2px);text-decoration: none;text-transform: inherit;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-primary-color{color: var(--wp--preset--color--primary) !important;}.has-secondary-color{color: var(--wp--preset--color--secondary) !important;}.has-success-color{color: var(--wp--preset--color--success) !important;}.has-alert-color{color: var(--wp--preset--color--alert) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-primary-background-color{background-color: var(--wp--preset--color--primary) !important;}.has-secondary-background-color{background-color: var(--wp--preset--color--secondary) !important;}.has-success-background-color{background-color: var(--wp--preset--color--success) !important;}.has-alert-background-color{background-color: var(--wp--preset--color--alert) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-primary-border-color{border-color: var(--wp--preset--color--primary) !important;}.has-secondary-border-color{border-color: var(--wp--preset--color--secondary) !important;}.has-success-border-color{border-color: var(--wp--preset--color--success) !important;}.has-alert-border-color{border-color: var(--wp--preset--color--alert) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}
+/*# sourceURL=global-styles-inline-css */
+</style>
+
+<style>#fupi_cookie_notice { display: none !important; }</style>
+</head>
+
+<body class="wp-singular page-template page-template-page-blank page-template-page-blank-php page page-id-75 wp-theme-flatsome lightbox nav-dropdown-has-arrow nav-dropdown-has-shadow nav-dropdown-has-border">
+
+
+
+<a class="skip-link screen-reader-text" href="#main">Přeskočit na obsah</a>
+
+<div id="wrapper">
+
+	
+	<header id="header" class="header has-sticky sticky-jump">
+		<div class="header-wrapper">
+			<div id="masthead" class="header-main ">
+      <div class="header-inner flex-row container logo-left medium-logo-left" role="navigation">
+
+          <!-- Logo -->
+          <div id="logo" class="flex-col logo">
+            
+<!-- Header logo -->
+<a href="../index.html" title="Felden Ranch - Ubytování v apartmánech v Lužických horách blízko Jablonného v Podještědí" rel="home">
+		<img width="1" height="1" src="../wp-content/uploads/felden-ranch-logo-simple.svg" class="header_logo header-logo" alt="Felden Ranch"/><img  width="1" height="1" src="../wp-content/uploads/felden-ranch-logo-simple.svg" class="header-logo-dark" alt="Felden Ranch"/></a>
+          </div>
+
+          <!-- Mobile Left Elements -->
+          <div class="flex-col show-for-medium flex-left">
+            <ul class="mobile-nav nav nav-left ">
+              <li class="nav-icon has-icon">
+  		<a href="#" data-open="#main-menu" data-pos="left" data-bg="main-menu-overlay" data-color="" class="is-small" aria-label="Menu" aria-controls="main-menu" aria-expanded="false">
+
+		  <i class="icon-menu" ></i>
+		  		</a>
+	</li>
+            </ul>
+          </div>
+
+          <!-- Left Elements -->
+          <div class="flex-col hide-for-medium flex-left
+            flex-grow">
+            <ul class="header-nav header-nav-main nav nav-left  nav-spacing-large nav-uppercase" >
+                          </ul>
+          </div>
+
+          <!-- Right Elements -->
+          <div class="flex-col hide-for-medium flex-right">
+            <ul class="header-nav header-nav-main nav nav-right  nav-spacing-large nav-uppercase">
+              <li id="menu-item-87" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-home menu-item-87 menu-item-design-default"><a href="../index.html" class="nav-top-link">Úvod</a></li>
+<li id="menu-item-o-nas" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-design-default"><a href="../o-nas/index.html" class="nav-top-link">O nás</a></li>
+<li id="menu-item-88" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-88 menu-item-design-default"><a href="../apartmany/index.html" class="nav-top-link">Apartmány</a></li>
+<li id="menu-item-1198" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1198 menu-item-design-default"><a href="../sal/index.html" class="nav-top-link">Sál</a></li>
+<li id="menu-item-1204" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1204 menu-item-design-default"><a href="../ranch/index.html" class="nav-top-link">Ranch</a></li>
+<li id="menu-item-1202" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1202 menu-item-design-default"><a href="../tipy-na-vylety/index.html" class="nav-top-link">Tipy na výlety</a></li>
+<li id="menu-item-fotogalerie" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-design-default"><a href="../fotogalerie/index.html" class="nav-top-link">Fotogalerie</a></li>
+<li id="menu-item-1203" class="menu-item menu-item-type-post_type menu-item-object-page current-menu-item page_item page-item-75 current_page_item menu-item-1203 active menu-item-design-default"><a href="index.html" aria-current="page" class="nav-top-link">Kontakty</a></li>
+            </ul>
+          </div>
+
+          <!-- Mobile Right Elements -->
+          <div class="flex-col show-for-medium flex-right">
+            <ul class="mobile-nav nav nav-right ">
+              <li class="header-search header-search-dropdown has-icon has-dropdown menu-item-has-children">
+		<a href="#" aria-label="Search" class="is-small"><i class="icon-search" ></i></a>
+		<ul class="nav-dropdown nav-dropdown-default">
+	 	<li class="header-search-form search-form html relative has-icon">
+	<div class="header-search-form-wrapper">
+		<div class="searchform-wrapper ux-search-box relative is-normal"><form method="get" class="searchform" action="https://www.feldenranch.cz/" role="search">
+		<div class="flex-row relative">
+			<div class="flex-col flex-grow">
+	   	   <input type="search" class="search-field mb-0" name="s" value="" id="s" placeholder="Search&hellip;" />
+			</div>
+			<div class="flex-col">
+				<button type="submit" class="ux-search-submit submit-button secondary button icon mb-0" aria-label="Odeslat">
+					<i class="icon-search" ></i>				</button>
+			</div>
+		</div>
+    <div class="live-search-results text-left z-top"></div>
+</form>
+</div>	</div>
+</li>
+	</ul>
+</li>
+            </ul>
+          </div>
+
+      </div>
+
+            <div class="container"><div class="top-divider full-width"></div></div>
+      </div>
+
+<div class="header-bg-container fill"><div class="header-bg-image fill"></div><div class="header-bg-color fill"></div></div>		</div>
+	</header>
+
+	
+	<main id="main" class="">
+
+
+<div id="content" role="main" class="content-area">
+
+		
+			
+<div class="row"  id="row-732554036">
+
+
+	<div id="col-1934428466" class="col small-12 large-12"  >
+				<div class="col-inner"  >
+			
+			
+
+	<div id="gap-172963081" class="gap-element clearfix" style="display:block; height:auto;">
+		
+<style>
+#gap-172963081 {
+  padding-top: 40px;
+}
+</style>
+	</div>
+	
+
+	<div id="text-1467221774" class="text">
+		
+
+<h1>Kontakt</h1>
+		
+<style>
+#text-1467221774 {
+  text-align: center;
+}
+</style>
+	</div>
+	
+
+		</div>
+					</div>
+
+	
+
+</div>
+
+	<script type="text/javascript">
+  jQuery( document ).ready(function() {
+    function initialize() {
+        var styles = {
+            'flatsome':  [{
+            "featureType": "administrative",
+            "stylers": [
+              { "visibility": "on" }
+            ]
+          },
+          {
+            "featureType": "road",
+            "stylers": [
+              { "visibility": "on" },
+              { "hue": "" }
+            ]
+          },
+          {
+            "stylers": [
+			  { "visibility": "on" },
+			  { "hue": "" },
+			  { "saturation": -30 }
+            ]
+          }
+        ]};
+
+        var myLatlng = new google.maps.LatLng(50.7477293, 14.7701399);
+        var myOptions = {
+            zoom: 12,
+            center: myLatlng,
+            mapTypeId: google.maps.MapTypeId.ROADMAP,
+            disableDefaultUI: true,
+            mapTypeId: 'flatsome',
+            draggable: true,
+            zoomControl: true,
+            zoomControlOptions: {
+              position: google.maps.ControlPosition.TOP_LEFT
+            },
+      			mapTypeControl: false,
+            mapTypeControlOptions: {
+              position: google.maps.ControlPosition.TOP_LEFT
+            },
+      			streetViewControl: false,
+            streetViewControlOptions: {
+              position: google.maps.ControlPosition.TOP_LEFT
+            },
+            scrollwheel: false,
+            disableDoubleClickZoom: true
+        }
+        var map = new google.maps.Map(document.getElementById("map-3400661363-inner"), myOptions);
+        var styledMapType = new google.maps.StyledMapType(styles['flatsome'], {name: 'flatsome'});
+        map.mapTypes.set('flatsome', styledMapType);
+
+        var marker = new google.maps.Marker({
+            position: myLatlng,
+            map: map,
+            title:""
+        });
+    }
+
+    // Required to proceed
+    if (!(typeof google === 'object' && typeof google.maps === 'object')) {
+      return
+    }
+
+    initialize()
+    google.maps.event.addDomListener(window, 'resize', initialize);
+    });
+    </script>
+
+    <div class="google-map relative mb" id="map-3400661363">
+        <div class="map-height" id="map-3400661363-inner"></div>
+        <div id="map_overlay_top"></div>
+        <div id="map_overlay_bottom"></div>
+                  <div class="map_inner map-inner last-reset absolute x100 md-x95 lg-x95 y100 md-y95 lg-y95">
+              
+
+	<div id="text-3429736861" class="text bily-text">
+		
+
+<h2>Kontakty</h2>
+<p><strong><img decoding="async" class="alignnone  wp-image-394" src="../wp-content/uploads/white-mail-icon-8.png" alt="" width="26" height="20" /> <a href="../index.html">feldenranch@gmail.com</a></strong><br /><img decoding="async" class="alignnone  wp-image-395" src="../wp-content/uploads/location-icon-white-11-337x600.png" alt="" width="15" height="27" srcset="../wp-content/uploads/location-icon-white-11-337x600.png 337w, ../wp-content/uploads/location-icon-white-11-505x900.png 505w, ../wp-content/uploads/location-icon-white-11.png 606w" sizes="(max-width: 15px) 100vw, 15px" />  Pole 5, 47125 Jablonné v Podještědí – Pole<br /><strong><img decoding="async" class="alignnone  wp-image-397" src="../wp-content/uploads/telephone-icon-white-17.png" alt="" width="20" height="20" srcset="../wp-content/uploads/telephone-icon-white-17.png 512w, ../wp-content/uploads/telephone-icon-white-17-300x300.png 300w" sizes="(max-width: 20px) 100vw, 20px" /> <a href="tel:+420739697120">+420 739 697 120</a></strong></p>
+		
+<style>
+#text-3429736861 {
+  font-size: 1.25rem;
+  color: rgb(255, 255, 255);
+}
+#text-3429736861 > * {
+  color: rgb(255, 255, 255);
+}
+</style>
+	</div>
+	
+	<div id="gap-386233619" class="gap-element clearfix" style="display:block; height:auto;">
+		
+<style>
+#gap-386233619 {
+  padding-top: 30px;
+}
+</style>
+	</div>
+	
+
+	<div id="text-465928060" class="text bily-text">
+		
+
+<h6><strong>provozuje:<br /></strong>AnFri Trade s.r.o.<br />DIČ: CZ05538530<br />
+IČO: <a href="https://or.justice.cz/ias/ui/rejstrik-firma.vysledky?subjektId=950060&amp;typ=UPLNY" target="_blank" rel="noopener">05538530</a><br />Pole 5</p>
+<p>47125 Jablonné v Podještědí – Pole</h6>
+
+		
+<style>
+#text-465928060 {
+  font-size: 0.9rem;
+  line-height: 1.95;
+  color: rgb(255,255,255);
+}
+#text-465928060 > * {
+  color: rgb(255,255,255);
+}
+</style>
+	</div>
+	
+
+         </div>
+
+<div id="text-kudy-k-nam" class="text bily-text" style="padding: 20px 0;">
+
+<h3>Kudy k nám</h3>
+<p><strong>GPS: 50.7478325N, 14.7696797E</strong></p>
+<p><strong>Od Liberce (přes Chrastavu):</strong><br />
+Po silnici I/35 směrem na Hrádek nad Nisou, poté odbočte na silnici I/13 (E442) směrem na Jablonné v Podještědí. V Jablonném odbočte z hlavní silnice směrem na Mimoň/Stráž pod Ralskem – na konci města u vodojemu odbočte přímo k ranči, který je vzdálen cca 600 m od této odbočky.</p>
+<p><strong>Od České Lípy / Nového Boru:</strong><br />
+Po silnici I/13 (E442) směrem na Liberec přímo do Jablonného v Podještědí, který projedte směr Mimoň/Stráž pod Ralskem – na konci města u vodojemu odbočte přímo k ranči, který je vzdálen cca 600 m od této odbočky.</p>
+<p><strong>Od Mimoně / Stráže pod Ralskem:</strong><br />
+Po silnici II/270 směrem na Jablonné v Podještědí – před vjezdem do centra města odbočte u vodojemu přímo k ranči, který je vzdálen cca 600 m od této odbočky.</p>
+<p>Na ranči je k dispozici pohodlné parkování přímo u objektu.</p>
+
+</div>
+       
+       
+<style>
+#map-3400661363 .map-inner {
+  background-color: rgb(55, 22, 0);
+  max-width: 100%;
+}
+#map-3400661363 .map-height {
+  height: 650px;
+}
+@media (min-width:550px) {
+  #map-3400661363 .map-inner {
+    max-width: 40%;
+  }
+}
+@media (min-width:850px) {
+  #map-3400661363 .map-inner {
+    max-width: 30%;
+  }
+}
+</style>
+    </div>
+
+	
+
+
+			
+		
+</div>
+
+
+<section class="section" style="padding: 60px 0; background-color: #f9f5f0;">
+  <div class="section-content relative">
+    <div class="row" style="max-width: 900px; margin: 0 auto; padding: 0 20px;">
+      <div class="col small-12 large-12">
+        <div class="col-inner">
+          <h2 style="color: #7f3830;">Často kladené otázky</h2>
+
+          <div style="margin-top: 30px;">
+            <h4>1. Kde přesně se Felden Ranch nachází?</h4>
+            <p>Felden Ranch se nachází na adrese Pole 5, 471 25 Jablonné v Podještědí v Libereckém kraji, přesněji 2,5 km od centra Jablonného v Podještědí, na úpatí Lužických hor.</p>
+          </div>
+
+          <div style="margin-top: 20px;">
+            <h4>2. Jak jsou vybaveny vaše pokoje?</h4>
+            <p>Naše apartmány mají vlastní koupelnu, kuchyňský kout s elektrickým vařičem, lednici, varnou konvicí a kuchyňskými potřebami pro vaření. Samozřejmostí jsou i ručníky na pokoji.</p>
+          </div>
+
+          <div style="margin-top: 20px;">
+            <h4>3. Nabízíte snídaně?</h4>
+            <p>Bohužel nenabízíme. Nejbližší obchod potravin je přímo v centru Jablonného a to na náměstí. Větší supermarket naleznete na kraji Jablonného u silnice č. 13.</p>
+          </div>
+
+          <div style="margin-top: 20px;">
+            <h4>4. Jak mohu pobyt rezervovat?</h4>
+            <p>Nejlépe nám zavolejte na telefon <strong>+420 739 697 120</strong> nebo napište email na <strong>feldenranch@gmail.com</strong>. Rádi vám pobyt zarezervujeme.</p>
+          </div>
+
+          <div style="margin-top: 20px;">
+            <h4>5. Jak probíhá příjezd a check-in a check-out?</h4>
+            <p>Uvítáme vás od 14. hodiny, osobní předání klíčů je možné pouze v čase od 14. do 16. hodiny. Check-out je do 10. hodiny. Velmi nám pomůžete, pokud při rezervaci uvedete čas vašeho příjezdu, děkujeme.</p>
+          </div>
+
+          <div style="margin-top: 20px;">
+            <h4>6. Jak se k vám dostanu?</h4>
+            <p>Náš Ranch se nachází na trase Jablonné v Podještědí a Mimoň, na silnici č. 270. Před/po výjezdu z Jablonného, u modrého vodojemu odbočíte přímo k ranči, který je vzdálen cca 600 m od této odbočky.</p>
+            <p>GPS 50.7478325N, 14.7696797E</p>
+          </div>
+
+          <div style="margin-top: 20px;">
+            <h4>7. Je možné přijet se psem?</h4>
+            <p>Upozorňujeme, že pobyt se psy u nás není možný.</p>
+          </div>
+
+          <div style="margin-top: 20px;">
+            <h4>8. Je k dispozici parkování?</h4>
+            <p>Pro všechny hosty je k dispozici bezplatné parkování přímo v areálu ranče.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer id="footer" class="footer-wrapper">
+
+	
+<!-- FOOTER 1 -->
+
+<!-- FOOTER 2 -->
+
+
+
+<div class="absolute-footer dark medium-text-center small-text-center">
+  <div class="container clearfix">
+
+          <div class="footer-secondary pull-right">
+                  <div class="footer-text inline-block small-block">
+            Rychlý kontakt: <img class="alignnone  wp-image-394" src="../wp-content/uploads/white-mail-icon-8.png" alt="" width="26" height="20" /> <a href="../index.html">feldenranch@gmail.com</a> <img class="alignnone  wp-image-397" src="../wp-content/uploads/telephone-icon-white-17.png" alt="" width="20" height="20" /> <a href="tel:+420739697120">+420 739 697 120</a>          </div>
+                      </div>
+    
+    <div class="footer-primary pull-left">
+              <div class="menu-paticka-container"><ul id="menu-paticka" class="links footer-nav uppercase"><li id="menu-item-1039" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1039"><a href="../obchodni-podminky/index.html">Všeobecné obchodní podmínky</a></li>
+<li id="menu-item-1044" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-privacy-policy menu-item-1044"><a rel="privacy-policy" href="../ochrana-osobnich-udaju/index.html">Zásady ochrany osobních údajů</a></li>
+</ul></div>            <div class="copyright-footer">
+        Copyright 2026 © <strong>Anfri Trade s.r.o.</strong>      </div>
+          </div>
+  </div>
+</div>
+
+<a href="#top" class="back-to-top button icon invert plain fixed bottom z-1 is-outline hide-for-medium circle" id="top-link" aria-label="Přejít nahoru"><i class="icon-angle-up" ></i></a>
+
+</footer>
+
+</div>
+
+<div id="main-menu" class="mobile-sidebar no-scrollbar mfp-hide">
+
+	
+	<div class="sidebar-menu no-scrollbar ">
+
+		
+					<ul class="nav nav-sidebar nav-vertical nav-uppercase" data-tab="1">
+				<li class="html header-button-1">
+	<div class="header-button">
+		<a class="button primary"  style="border-radius:99px;">
+		<span>Sign Up</span>
+	</a>
+	</div>
+</li>
+<li class="html header-button-2">
+	<div class="header-button">
+		<a class="button plain"  style="border-radius:99px;">
+		<span>Join</span>
+	</a>
+	</div>
+</li>
+<li id="menu-item-216" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-home menu-item-216"><a href="../index.html">Unikátní místo pro odpočinek a zážitky</a></li>
+<li id="menu-item-o-nas-mob" class="menu-item menu-item-type-post_type menu-item-object-page"><a href="../o-nas/index.html">O nás</a></li>
+<li id="menu-item-217" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-217"><a href="../apartmany/index.html">Apartmány</a></li>
+<li id="menu-item-1095" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1095"><a href="https://www.booking.com/hotel/cz/ubytovani-v-prirode-na-felden-ranci.cs.html">Rezervace <span style="font-size: 70%; padding: 0px 5px; background-color: #003580; margin-left: 6px; color: white;"> Booking.com</span></a></li>
+<li id="menu-item-221" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-221"><a href="../ranch/index.html">Ranch</a></li>
+<li id="menu-item-955" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-955"><a href="../tipy-na-vylety/index.html">Tipy na výlety</a></li>
+<li id="menu-item-fotogalerie-mob" class="menu-item menu-item-type-post_type menu-item-object-page"><a href="../fotogalerie/index.html">Fotogalerie</a></li>
+<li id="menu-item-220" class="menu-item menu-item-type-post_type menu-item-object-page current-menu-item page_item page-item-75 current_page_item menu-item-220"><a href="index.html" aria-current="page">Kontakty</a></li>
+<li class="html header-social-icons ml-0">
+	<div class="social-icons follow-icons" ><a href="http://url/" target="_blank" data-label="Facebook" class="icon plain facebook tooltip" title="Sledujte nás na Facebooku" aria-label="Sledujte nás na Facebooku" rel="noopener nofollow" ><i class="icon-facebook" ></i></a><a href="http://url/" target="_blank" data-label="Instagram" class="icon plain instagram tooltip" title="Sledujte náš Instagram" aria-label="Sledujte náš Instagram" rel="noopener nofollow" ><i class="icon-instagram" ></i></a><a href="http://url/" data-label="Twitter" target="_blank" class="icon plain twitter tooltip" title="Sledujte nás na Twitteru" aria-label="Sledujte nás na Twitteru" rel="noopener nofollow" ><i class="icon-twitter" ></i></a><a href="mailto:your@email" data-label="E-mail" target="_blank" class="icon plain email tooltip" title="Pošlete nám e-mail" aria-label="Pošlete nám e-mail" rel="nofollow noopener" ><i class="icon-envelop" ></i></a></div></li>
+			</ul>
+		
+		
+	</div>
+
+	
+</div>
+<script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/flatsome/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+
+
+<style id="fupi_cookie_css">
+	body{
+		--fupi-notice-panel-bg-color: #fff;
+		--fupi-notice-panel-round-corners:  0px;
+		--fupi-notice-panel-box-shadow: 2px 3px 7px rgba(0,0,0,.2);
+		--fupi-notice-panel-border-width: 0px;
+		--fupi-notice-panel-border-color: #ccc; 
+		--fupi-notice-txt-color: #555;
+		--fupi-notice-p-size: 16px;
+		--fupi-notice-h-color: #333;
+		--fupi-notice-h-size: 20px;
+		--fupi-notice-btn-round-corners:  0px;
+		--fupi-notice-btn-txt-size: 16px;
+		--fupi-notice-btn-bg-color: #dfdfdf;
+		--fupi-notice-btn-bg-color-hover: #e9e9e9;
+		--fupi-notice-btn-text-color: #111;
+		--fupi-notice-btn-text-color-hover: #111;
+		--fupi-notice-cta-bg-color: #7f3830;
+		--fupi-notice-cta-bg-color-hover: #2ea542;
+		--fupi-notice-cta-txt-color: #fff;
+		--fupi-notice-cta-txt-color-hover: #fff;
+		--fupi-notice-slider-color: #21b735;
+		--fupi-notice-necessary-slider-color: #68909b;
+		--fupi-notice-slider-focus-shadow: 0 0 4px #21b735;
+		--fupi-notice-popup-panel-max-width: 700px;
+		--fupi-notice-toggler-bg-color: #6190c6;
+	}
+</style>
+<!-- WP Full Picture - Consent Banner & Analytics - START -->
+<aside id="fupi_cookie_notice" class="fupi_hidden fupi_notice_gradient_overlay fupi_notice_btn_default" style="display: none;" data-position="popup" data-position_inform="bottom" data-paddings="default" data-btn_config="config_1" data-headlinetag="p">
+	<div id="fupi_welcome_panel" class="fupi_panel fupi_hidden" role="dialog" aria-label="Consent banner" aria-modal="true" aria-describedby="fupi_main_descr">
+		<div class="fupi_inner">
+			<div class="fupi_content">
+				<p id="fupi_main_descr" class="fupi_cookietype_descr">Soubory cookie používáme k tomu, abychom vám poskytli co nejlepší zážitek z prohlížení, přizpůsobili obsah našich stránek, analyzovali jejich návštěvnost a zobrazovali vám relevantní reklamy. Více informací naleznete v našich <a href="../ochrana-osobnich-udaju/index.html">zásady ochrany osobních údajů</a>.</p>
+			</div>
+			<div class="fupi_buttons">
+				<button type="button" id="fupi_agree_to_all_cookies_btn" data-classes="fupi_cta" class="fupi_cta "><span id="fupi_agree_text">Přijímám</span><span id="fupi_ok_text">I understand</span></button>
+				<button type="button" id="fupi_stats_only_btn" data-classes="fupi_button" class="fupi_button ">I only agree to statistics</button>
+				<button type="button" id="fupi_cookie_settings_btn" data-classes="fupi_button" class="fupi_button ">Nastavení cookies</button>
+				<button type="button" id="fupi_decline_cookies_btn" data-classes="fupi_button" class="fupi_button ">Odmítnout</button>
+				<button type="button" data-classes="fupi_button" class="fupi_close_banner_btn fupi_button fupi_hidden ">Close</button>
+			</div>
+			<div class="fupi_cdb_info fupi_hidden">
+				<span class="fupi_consent_id"></span><br><span class="fupi_consent_date"></span>
+			</div>
+			<p class="fupi_poweredBy">Powered by <a class="fupi_poweredBy_link" href="https://wpfullpicture.com/?utm_source=usersite&amp;utm_medium=poweredby&amp;utm_campaign=free_link" rel="nofollow noopener">WP Full Picture </a></p>
+		</div>
+	</div><div id="fupi_settings_panel" class="fupi_panel fupi_fadeOutDown" role="dialog" aria-label="Settings" aria-modal="true" aria-describedby="fupi_notice_settings_content">
+			<div class="fupi_inner">
+				<div id="fupi_notice_settings_content" class="fupi_content">
+					<div id="fupi_necess_section" class="fupi_section fupi_hidden">
+						<p id="fupi_necess_headline" class="fupi_headline fupi_hidden"></p>
+						<label id="fupi_necess_switch" class="fupi_faux_switch fupi_hidden">
+							<span class="fupi_faux_slider fupi_switch_slider_enabled" aria-hidden="true"></span>
+						</label>
+						<div id="fupi_necess_descr" class="fupi_cookietype_descr fupi_hidden"></div>
+					</div>
+					<div id="fupi_stats_section" class="fupi_section">
+						<p id="fupi_stats_headline" class="fupi_headline">Statistiky</p>
+						<label class="fupi_switch">
+							<span class="fupi_srt">Statistiky</span>
+							<input id="fupi_stats_agree" name="fupi_stats_agree" value="stats" type="checkbox" role="switch"/>
+							<span class="fupi_switch_slider" aria-hidden="true"></span>
+						</label>
+						<div id="fupi_stats_descr" class="fupi_cookietype_descr">Chci vám pomoci tento web vylepšit, a proto vám poskytnu anonymní údaje o tom, jak tento web používám.</div>
+					</div>
+					<div id="fupi_pers_section" class="fupi_section">
+						<p id="fupi_pers_headline" class="fupi_headline">Personalizace</p>
+						<label class="fupi_switch">
+							<span class="fupi_srt">Personalizace</span>
+							<input id="fupi_pers_agree" name="fupi_pers_agree" value="personalisation" type="checkbox" role="switch"/>
+							<span class="fupi_switch_slider" aria-hidden="true"></span>
+						</label>
+						<div id="fupi_pers_descr" class="fupi_cookietype_descr">Chci, aby se mi na těchto stránkách pracovalo co nejlépe, a proto souhlasím s ukládáním svých voleb, doporučováním věcí, které se mi mohou líbit, a úpravami stránek podle mých představ.</div>
+					</div>
+					<div id="fupi_market_section" class="fupi_section">
+						<p id="fupi_market_headline" class="fupi_headline">Marketing</p>
+						<label class="fupi_switch">
+							<span class="fupi_srt">Marketing</span>
+							<input id="fupi_marketing_agree" name="fupi_marketing_agree" value="marketing" type="checkbox" role="switch"/>
+							<span class="fupi_switch_slider" aria-hidden="true"></span>
+						</label>
+						<div id="fupi_market_descr" class="fupi_cookietype_descr">Chci vidět reklamy s vašimi nabídkami, kupóny a exkluzivními nabídkami, a ne náhodné reklamy od jiných inzerentů.</div>
+					</div>
+				</div>
+				<div class="fupi_buttons">
+					<button type="button" id="fupi_agree_to_selected_cookies_btn" data-classes="fupi_cta" class="fupi_cta ">Přijímám výběr</button>
+					<button type="button" id="fupi_return_btn" data-classes="fupi_button" class="fupi_button ">Zpět</button>
+					<button type="button" data-classes="fupi_button" class="fupi_close_banner_btn fupi_button fupi_hidden ">Close</button>
+				</div>
+				<div class="fupi_cdb_info fupi_hidden">
+					<span class="fupi_consent_id"></span><br><span class="fupi_consent_date"></span>
+				</div>
+				<p class="fupi_poweredBy">Powered by <a class="fupi_poweredBy_link" href="https://wpfullpicture.com/?utm_source=usersite&amp;utm_medium=poweredby&amp;utm_campaign=free_link" rel="nofollow noopener">WP Full Picture </a></p>
+			</div>
+		</div></aside><!-- WP Full Picture - Consent Banner & Analytics - END --><script type="text/javascript" src="../wp-content/plugins/full-picture-analytics-cookie-notice/public/common/fupi-helpers-footer.js" id="fupi-helpers-footer-js-js"></script>
+<script type="text/javascript" src="../wp-content/plugins/full-picture-analytics-cookie-notice/public/modules/gtools/fupi-ga4-footer.js" id="fupi-ga4-footer-js-js"></script>
+<script type="text/javascript" src="../wp-content/plugins/full-picture-analytics-cookie-notice/public/modules/cook/js/fupi-consb.js" id="fupi-consb-js-js"></script>
+<script type="text/javascript" src="../wp-content/themes/flatsome/inc/extensions/flatsome-live-search/flatsome-live-search.js" id="flatsome-live-search-js"></script>
+<script type="text/javascript" src="../wp-includes/js/hoverIntent.min.js" id="hoverIntent-js"></script>
+<script type="text/javascript" id="flatsome-js-js-extra">
+/* <![CDATA[ */
+var flatsomeVars = {"theme":{"version":"3.19.2"},"ajaxurl":"https://www.feldenranch.cz/wp-admin/admin-ajax.php","rtl":"","sticky_height":"70","stickyHeaderHeight":"0","scrollPaddingTop":"0","assets_url":"https://www.feldenranch.cz/wp-content/themes/flatsome/assets/","lightbox":{"close_markup":"\u003Cbutton title=\"%title%\" type=\"button\" class=\"mfp-close\"\u003E\u003Csvg xmlns=\"http://www.w3.org/2000/svg\" width=\"28\" height=\"28\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"feather feather-x\"\u003E\u003Cline x1=\"18\" y1=\"6\" x2=\"6\" y2=\"18\"\u003E\u003C/line\u003E\u003Cline x1=\"6\" y1=\"6\" x2=\"18\" y2=\"18\"\u003E\u003C/line\u003E\u003C/svg\u003E\u003C/button\u003E","close_btn_inside":false},"user":{"can_edit_pages":false},"i18n":{"mainMenu":"Hlavn\u00ed menu","toggleButton":"P\u0159epnout"},"options":{"cookie_notice_version":"1","swatches_layout":false,"swatches_disable_deselect":false,"swatches_box_select_event":false,"swatches_box_behavior_selected":false,"swatches_box_update_urls":"1","swatches_box_reset":false,"swatches_box_reset_limited":false,"swatches_box_reset_extent":false,"swatches_box_reset_time":300,"search_result_latency":"0"}};
+//# sourceURL=flatsome-js-js-extra
+/* ]]> */
+</script>
+<script type="text/javascript" src="../wp-content/themes/flatsome/assets/js/flatsome.js" id="flatsome-js-js"></script>
+<script type="text/javascript" src="http://maps.googleapis.com/maps/api/js?key=AIzaSyBY204xeel8OXeLYAX5cDsrQogSkZYkNyI&amp;callback=jQuery.noop" id="flatsome-maps-js"></script>
+
+</body>
+
+<!-- Mirrored from https://www.feldenranch.cz/kontakty/ by HTTrack Website Copier/3.x [XR&CO], Wed, 23 Sep 2026 13:33:29 GMT -->
+</html>
+
+<!-- Dynamic page generated in 0.348 seconds. -->
+<!-- Cached page generated by WP-Super-Cache on 2026-09-05 17:28:12 -->
+
+<!-- super cache -->
